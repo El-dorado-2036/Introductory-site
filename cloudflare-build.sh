@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-ARCHIVE_URL="https://d2ol7oe51mr4n9.cloudfront.net/user_38o4ausLRpfREYkItaa1ufzOf2y/9ae0425e-b9ff-45d5-a559-1884d85c81f8.zip"
+ARCHIVE_URL="https://d2ol7oe51mr4n9.cloudfront.net/user_38o4ausLRpfREYkItaa1ufzOf2y/f4a1cfe9-bfc2-4e75-a547-a4c059b6a460.zip"
 ARCHIVE="anurag-biotech-cloudflare-deployment.zip"
 APP_DIR="anurag-biotech-cloudflare-deployment/app"
 
