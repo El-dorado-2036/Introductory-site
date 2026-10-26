@@ -1,29 +1,21 @@
 # Anurag Biotech Portfolio: Cloudflare setup
 
-This repository is being used as a bootstrap for the portfolio source package. The source package is downloaded during the Cloudflare build, so visitors do not need a GitHub account to view the deployed site.
+This repository bootstraps the existing TanStack Start portfolio from a versioned source archive. The application source and its Bun lockfile are in the archive; Cloudflare visitors do not need GitHub accounts to view the deployed site.
 
 ## Cloudflare Workers Builds settings
 
-In Cloudflare Dashboard, open **Workers & Pages → Create → Workers → Import a repository**, then select this repository.
+In Cloudflare Dashboard, select **Workers & Pages → Create → Workers → Import a repository**, then choose this repository.
 
-Set:
-- **Build command:** `bash cloudflare-build.sh`
-- **Deploy command:** `cd anurag-biotech-cloudflare-deployment/app && npx wrangler deploy`
+- Root directory: `/`
+- Build command: `bash cloudflare-build.sh`
+- Deploy command: `cd anurag-biotech-cloudflare-deployment/app && ./node_modules/.bin/wrangler deploy`
 
-The script installs Bun, downloads the prepared source package, installs its workspace dependencies, and builds the TanStack Start app. The deploy command then publishes the Worker.
+The build script installs Bun if needed, downloads and validates the source archive, installs the locked dependencies (including the pinned Wrangler CLI), builds the app, and verifies the Worker entry and asset directory. The deploy command explicitly enters the app directory and invokes the locally installed Wrangler instead of asking npm to download a missing CLI during deployment.
 
-If Cloudflare's build environment does not preserve the extracted directory between build and deploy commands, use a single build command instead:
-```bash
-bash cloudflare-build.sh && cd anurag-biotech-cloudflare-deployment/app && npx wrangler deploy
-```
-and leave the separate deploy command empty if the dashboard allows it.
+**Important:** Cloudflare must preserve the extracted app directory and `node_modules` between the build and deploy steps for the separate-command setup to work. If the platform runs those phases in isolated filesystems, use a single combined build/deploy command in the dashboard (if supported), or change the workflow to a supported Cloudflare build pipeline that keeps the artifacts available. Do not assume directory changes inside the shell script affect the separate deploy command.
 
 ## Public access
 
-After the Worker deploys, Cloudflare will show a `workers.dev` URL. Leave Cloudflare Access and other authentication gates disabled for that hostname if you want anyone to open the portfolio without signing in. The current Higgsfield URL remains unchanged until you decide to stop using it.
+After deployment, use the exact `workers.dev` URL shown by Cloudflare. Leave Cloudflare Access and other authentication gates disabled on that public hostname if you want anyone to browse without signing in. The existing Higgsfield URL remains unchanged until you decide to retire it.
 
-## Important
-
-- The first external build still needs to run successfully before the new URL can be considered live.
-- Never put Cloudflare API tokens, passwords, or private keys into this repository.
-- A custom domain is optional; the assigned `workers.dev` URL is enough for public viewing.
+Never commit API tokens, passwords, or private keys. A custom domain is optional.
